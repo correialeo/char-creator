@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{character.list.title}"></title>
+    <link rel="stylesheet" href="https://unpkg.com/mvp.css">
+</head>
+<body>
+<header>
+    <h1 th:text="#{character.list.heading}"></h1>
+    <nav>
+        <a href="?lang=pt-BR">🇧🇷 Português</a>
+        <a href="?lang=en-US">🇺🇸 English</a>
+        <a href="?lang=es-ES">🇪🇸 Español</a>
+
+        <a href="/characters/new" th:text="#{character.list.new}"></a>
+    </nav>
+</header>
+<main>
+    <table>
+        <thead>
+        <tr>
+            <th th:text="#{character.name.label}"></th>
+            <th th:text="#{character.species.label}"></th>
+            <th th:text="#{character.startingLevel.label}"></th>
+            <th th:text="#{character.specialAbility.label}"></th>
+            <th th:text="#{character.bio.label}"></th>
+            <th th:text="#{character.creationDate.label}"></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="character : ${characters}">
+            <td th:text="${character.name}"></td>
+            <td th:text="${character.species}"></td>
+            <td th:text="${character.startingLevel}"></td>
+            <td th:text="${character.specialAbility}"></td>
+            <td th:text="${character.bio}"></td>
+            <td th:text="${character.creationDate}"></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
+
+

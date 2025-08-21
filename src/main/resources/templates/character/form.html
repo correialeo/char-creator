@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{character.form.title}"></title>
+    <link rel="stylesheet" href="https://unpkg.com/mvp.css">
+</head>
+<body>
+<header>
+    <h1 th:text="#{character.form.heading}"></h1>
+    <nav>
+        <a href="/characters" th:text="#{character.list.link}"></a>
+    </nav>
+</header>
+<main>
+    <form action="/characters" method="post" th:object="${character}">
+        <label for="name" th:text="#{character.name.label}"></label>
+        <input type="text" id="name" th:field="*{name}">
+        <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+
+        <label for="species" th:text="#{character.species.label}"></label>
+        <select id="species" th:field="*{species}">
+            <option value="" th:text="#{character.species.select}"></option>
+            <option value="HUMAN" th:text="#{character.species.human}"></option>
+            <option value="CYBORG" th:text="#{character.species.cyborg}"></option>
+            <option value="ALIEN" th:text="#{character.species.alien}"></option>
+            <option value="ANDROID" th:text="#{character.species.android}"></option>
+        </select>
+        <p th:if="${#fields.hasErrors('species')}" th:errors="*{species}"></p>
+
+        <label for="startingLevel" th:text="#{character.startingLevel.label}"></label>
+        <input type="number" id="startingLevel" th:field="*{startingLevel}">
+        <p th:if="${#fields.hasErrors('startingLevel')}" th:errors="*{startingLevel}"></p>
+
+        <label for="specialAbility" th:text="#{character.specialAbility.label}"></label>
+        <input type="text" id="specialAbility" th:field="*{specialAbility}">
+        <p th:if="${#fields.hasErrors('specialAbility')}" th:errors="*{specialAbility}"></p>
+
+        <label for="bio" th:text="#{character.bio.label}"></label>
+        <textarea id="bio" th:field="*{bio}"></textarea>
+        <p th:if="${#fields.hasErrors('bio')}" th:errors="*{bio}"></p>
+
+        <label for="creationDate" th:text="#{character.creationDate.label}"></label>
+        <input type="date" id="creationDate" th:field="*{creationDate}">
+        <p th:if="${#fields.hasErrors('creationDate')}" th:errors="*{creationDate}"></p>
+
+        <button th:text="#{character.form.submit}"></button>
+    </form>
+</main>
+</body>
+</html>
+
+
